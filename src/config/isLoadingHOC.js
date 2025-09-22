@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import ClipLoader from "react-spinners/ClipLoader";
 
-// Loader Component
 const Loading = () => {
   return (
     <div className="loaderHolder flex items-center justify-center fixed inset-0 bg-black bg-opacity-50 z-50">
@@ -16,7 +15,7 @@ const Loading = () => {
   );
 };
 
-// Higher Order Component for loading state
+
 const IsLoadingHOC = (WrappedComponent) => {
   function HOC(props) {
     const [isLoading, setLoading] = useState(false);

@@ -21,15 +21,15 @@ const DraggableBlockItem = ({ type, icon, label, description }) => {
       {...listeners}
       {...attributes}
       className={`group flex items-center p-3 mb-2 rounded-lg border-2 border-dashed border-gray-300 
-        hover:border-blue-400 hover:bg-blue-50 cursor-move transition-colors duration-200
+        hover:border-pink-400 hover:bg-pink-50 cursor-move transition-colors duration-200
         ${isDragging ? 'opacity-50' : 'opacity-100'}`}
     >
-      <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-gray-100 rounded-md group-hover:bg-blue-100">
-        <span className="text-gray-600 group-hover:text-blue-600">{icon}</span>
+      <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-gray-100 rounded-md group-hover:bg-pink-100">
+        <span className="text-gray-600 group-hover:text-pink-600">{icon}</span>
       </div>
       <div className="ml-3 flex-1 min-w-0">
-        <p className="text-sm font-medium text-gray-900 group-hover:text-blue-900">{label}</p>
-        <p className="text-xs text-gray-500 group-hover:text-blue-600">{description}</p>
+        <p className="text-sm font-medium text-gray-900 group-hover:text-pink-900">{label}</p>
+        <p className="text-xs text-gray-500 group-hover:text-pink-600">{description}</p>
       </div>
     </div>
   );
@@ -54,7 +54,7 @@ const Sidebar = ({ socket }) => {
   const quickAdd = (type) => {
     dispatch(addBlock(type));
     if (socket) {
-      const currentBlocks = store.getState().page.blocks; // get updated blocks
+      const currentBlocks = store.getState().page.blocks; 
       socket.emitPageUpdate(currentBlocks);
     }
   };
@@ -124,7 +124,7 @@ const Sidebar = ({ socket }) => {
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => quickAdd('text')}
-              className="p-2 text-xs bg-blue-50 text-blue-700 rounded-md hover:bg-blue-100 transition-colors"
+              className="p-2 text-xs bg-pink-50 text-pink-700 rounded-md hover:bg-pink-100 transition-colors"
             >
               + Text
             </button>
@@ -140,10 +140,7 @@ const Sidebar = ({ socket }) => {
 
       {/* Footer */}
       <div className="p-4 border-t bg-gray-50">
-        <div className="text-xs text-gray-500">
-          <div className="mb-1">💡 Tip: Drag blocks to the canvas</div>
-          <div>📱 All blocks are responsive</div>
-        </div>
+       
       </div>
     </aside>
   );

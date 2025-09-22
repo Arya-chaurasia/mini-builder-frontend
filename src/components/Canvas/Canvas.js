@@ -12,6 +12,7 @@ import {
   setPageId,
   getDefaultContent,
   getDefaultStyles,
+  updateBlockInRedux,
 } from "../../redux/slices/pageSlice";
 import {
   DndContext,
@@ -33,6 +34,7 @@ import SortableBlock from "./SortableBlock";
 import DropZone from "./DropZone";
 import { createPortal } from "react-dom";
 import { createBlock, createPage, updatePage } from "../../apis/pageApi";
+import { store } from "../../redux/store";
 
 const Canvas = ({ socket }) => {
   const navigate = useNavigate();
@@ -45,7 +47,7 @@ const Canvas = ({ socket }) => {
   const [activeId, setActiveId] = useState(null);
   const [overId, setOverId] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
-  const [saveStatus, setSaveStatus] = useState(null); // 'success', 'error', or null
+  const [saveStatus, setSaveStatus] = useState(null);
   const { isOver: isOverEmpty, setNodeRef: setEmptyDropRef } = useDroppable({
     id: "empty-canvas",
     data: { type: "dropzone", index: 0 },
@@ -68,7 +70,7 @@ const Canvas = ({ socket }) => {
     }
   }, [dispatch]);
 
-  // Filter top-level blocks (not nested in containers)
+
   const topLevelBlocks = blocks.filter((block) => !block.parentId);
 
   const handleDragStart = useCallback((event) => {
@@ -80,56 +82,32 @@ const Canvas = ({ socket }) => {
     setOverId(event.over?.id || null);
   }, []);
 
-  const handleAddAndPersist = async (blockType, parentId = null, insertIndex = undefined) => {
-    try {
-      let pageId = currentPageId;
-      console.log("Adding block:", { blockType, parentId, pageId });
-      // // Step 1: If no page exists yet, create it first
-      // if (!pageId) {
-      // const pageRes = await createPage({ title: title || "Untitled Page" });
-      // pageId = pageRes.data._id;
-      // dispatch(setPageId(pageId));
-      // }
-      // Step 2: Create the block in backend
+const handleAddAndPersist = async (blockType, parentId = null, insertIndex = undefined) => {
+  dispatch(addBlock(blockType, parentId, insertIndex));
+
+  const currentBlocks = store.getState().page.blocks;
+  const newBlock = currentBlocks[currentBlocks.length - 1];
+
+  try {
+    if (currentPageId) {
       const blockRes = await createBlock({
-        type: blockType,
-        parentId,
-        pageId,
-        content: getDefaultContent(blockType),
-        styles: getDefaultStyles(blockType),
-        order: blocks.length,
-      });
-      const newBlock = blockRes.data;
-      const blockForRedux = {
-        id: newBlock._id || newBlock.id,
         type: newBlock.type,
-        styles: newBlock.styles,
-        content: newBlock.content,
         parentId: newBlock.parentId,
-        order: newBlock.order,
-      };
-      if (insertIndex !== undefined) {
-        const newBlocks = [...blocks];
-        newBlocks.splice(insertIndex, 0, blockForRedux);
-        dispatch(reorderBlocks(newBlocks));
-      } else {
-        // Add to the end
-        const updatedBlocks = [...blocks, blockForRedux];
-        dispatch(reorderBlocks(updatedBlocks));
+        pageId: currentPageId,
+        content: newBlock.content,
+        styles: newBlock.styles,
+        order: currentBlocks.length - 1,
+      });
+
+      if (blockRes.data._id) {
+        dispatch(updateBlockInRedux({ id: newBlock.id, _id: blockRes.data._id }));
       }
-      dispatch(selectBlock(blockForRedux.id));
-      // if (socket) {
-      //   socket.emit("page:update", {
-      //     pageId,
-      //     blocks: [...blocks, blockForRedux],
-      //   });
-      // }
-      return blockForRedux;
-    } catch (err) {
-      console.error("Error in handleAddAndPersist:", err);
-      throw err;
     }
-  };
+  } catch (err) {
+    console.error(err);
+  }
+};
+
 
   const handleSave = async (status = "draft") => {
     if (!currentPageId) {
@@ -156,7 +134,6 @@ const Canvas = ({ socket }) => {
 
   const handlePreview = () => {
     if (currentPageId) {
-      // Open preview in new tab
       window.open(`/preview/${currentPageId}`, "_blank");
     } else {
       console.error("No page ID for preview");
@@ -175,12 +152,11 @@ const Canvas = ({ socket }) => {
       setActiveId(null);
       setOverId(null);
       if (!over) return;
-      // --- Case 1: Dragging new block from sidebar ---
       if (active.data.current?.source === "sidebar") {
         const blockType = active.data.current.type;
         let insertIndex = undefined;
         let parentId = null;
-        // Determine where to insert based on drop target
+
         if (over.data.current?.type === "block") {
           const targetBlockIndex = topLevelBlocks.findIndex((b) => b.id === over.id);
           insertIndex = targetBlockIndex + 1;
@@ -193,7 +169,7 @@ const Canvas = ({ socket }) => {
         await handleAddAndPersist(blockType, parentId, insertIndex);
         return;
       }
-      // --- Case 2: Reordering existing blocks ---
+
       if (active.id !== over.id) {
         const oldIndex = topLevelBlocks.findIndex((b) => b.id === active.id);
         const newIndex = topLevelBlocks.findIndex((b) => b.id === over.id);
@@ -213,7 +189,7 @@ const Canvas = ({ socket }) => {
   );
 
   const handleCanvasClick = (e) => {
-    // Clear selection when clicking empty canvas area
+   
     if (e.target === e.currentTarget) {
       dispatch(clearSelection());
     }
@@ -269,7 +245,7 @@ const Canvas = ({ socket }) => {
                   ? "bg-black text-white"
                   : saveStatus === "error"
                   ? "bg-red-600 text-white"
-                  : "bg-black text-white hover:bg-blue-700"
+                  : "bg-black text-white hover:bg-pink-700"
               } disabled:opacity-50 disabled:cursor-not-allowed`}
             >
               {getSaveButtonText()}
@@ -282,7 +258,7 @@ const Canvas = ({ socket }) => {
                   ? "bg-black text-white"
                   : saveStatus === "error"
                   ? "bg-red-600 text-white"
-                  : "bg-black text-white hover:bg-green-700"
+                  : "bg-black text-white hover:bg-pink-700"
               } disabled:opacity-50 disabled:cursor-not-allowed`}
             >
               {getPublishButtonText()}
@@ -294,7 +270,7 @@ const Canvas = ({ socket }) => {
                 const res = await createPage({ title: "Untitled Page" });
                 dispatch(setPageId(res.data._id));
                 localStorage.setItem("pageId", res.data._id);
-                // optional
+               
               } catch (err) {
                 console.error("Error creating page:", err);
               }
@@ -319,11 +295,11 @@ const Canvas = ({ socket }) => {
             onDragEnd={handleDragEnd}
           >
             {topLevelBlocks.length === 0 ? (
-              // Empty state with drop zone
+            
               <div
                 ref={setEmptyDropRef}
                 className={`flex flex-col items-center justify-center h-96 border-2 border-dashed rounded-lg transition-colors ${
-                  isOverEmpty ? "border-blue-400 bg-blue-50" : "border-gray-300"
+                  isOverEmpty ? "border-pink-400 bg-pink-50" : "border-gray-300"
                 }`}
               >
                 <div className="text-center">
@@ -335,7 +311,7 @@ const Canvas = ({ socket }) => {
                   <div className="flex space-x-3">
                     <button
                       onClick={() => handleAddAndPersist("text")}
-                      className="px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700"
+                      className="px-4 py-2 bg-pink-600 text-white text-sm rounded-md hover:bg-pink-700"
                     >
                       Add Text Block
                     </button>
@@ -349,15 +325,15 @@ const Canvas = ({ socket }) => {
                 </div>
               </div>
             ) : (
-              // Content area with blocks
+        
               <SortableContext items={topLevelBlocks.map((b) => b.id)} strategy={verticalListSortingStrategy}>
                 <div className="space-y-4">
-                  {/* Drop zone at the top */}
+             
                   <DropZone index={0} />
                   {topLevelBlocks.map((block, index) => (
                     <React.Fragment key={block.id}>
                       <div
-                        className={`relative ${selectedBlockId === block.id ? "ring-2 ring-blue-500 ring-opacity-50" : ""}`}
+                        className={`relative ${selectedBlockId === block.id ? "ring-2 ring-pink-500 ring-opacity-50" : ""}`}
                         onClick={(e) => {
                           e.stopPropagation();
                           dispatch(selectBlock(block.id));
@@ -398,7 +374,7 @@ const Canvas = ({ socket }) => {
             {createPortal(
               <DragOverlay>
                 {activeId && getActiveBlock() && (
-                  <div className="bg-white rounded-lg shadow-lg border-2 border-blue-300 p-4 opacity-90">
+                  <div className="bg-white rounded-lg shadow-lg border-2 border-pink-300 p-4 opacity-90">
                     <SortableBlock block={getActiveBlock()} isDragOverlay />
                   </div>
                 )}

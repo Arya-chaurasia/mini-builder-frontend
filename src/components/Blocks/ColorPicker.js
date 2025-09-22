@@ -1,4 +1,4 @@
-// src/components/BlockSettings/ColorPicker.js
+
 import React, { useState, useRef, useEffect } from 'react';
 
 const ColorPicker = ({ value = '#000000', onChange, label }) => {
@@ -36,8 +36,7 @@ const ColorPicker = ({ value = '#000000', onChange, label }) => {
   const handleInputChange = (e) => {
     const newValue = e.target.value;
     setInputValue(newValue);
-    
-    // Validate hex color
+
     if (/^#[0-9A-F]{6}$/i.test(newValue)) {
       onChange(newValue);
     }
@@ -101,7 +100,7 @@ const ColorPicker = ({ value = '#000000', onChange, label }) => {
           <div className="mt-3 pt-3 border-t">
             <div className="text-xs text-gray-500 mb-2">Recent Colors</div>
             <div className="flex space-x-1">
-              {/* This could be enhanced with localStorage to remember recent colors */}
+
               <div className="w-6 h-6 bg-gray-100 border border-gray-300 rounded"></div>
               <div className="w-6 h-6 bg-gray-100 border border-gray-300 rounded"></div>
               <div className="w-6 h-6 bg-gray-100 border border-gray-300 rounded"></div>

@@ -1,7 +1,6 @@
-// src/apis/pageApi.js
+
 import { authAxios, withoutAuthAxios } from "../config/config";
 
-// Pages
 export const createPage = async (data) => {
   try {
     const response = await authAxios().post("/page", data);
@@ -42,7 +41,7 @@ export const deletePage = async (pageId) => {
   }
 };
 
-// Blocks
+
 export const createBlock = async (block) => {
   try {
     const response = await authAxios().post("/blocks", {
@@ -86,10 +85,10 @@ export const getBlocks = async (pageId) => {
   }
 };
 
-// Preview (no auth needed)
+
 export const getPreview = async (pageId) => {
   try {
-    const response = await withoutAuthAxios().get(`/page/preview/${pageId}`);
+    const response = await authAxios().get(`/page/preview/${pageId}`);
     return response.data;
   } catch (error) {
     console.error("Error fetching preview:", error);

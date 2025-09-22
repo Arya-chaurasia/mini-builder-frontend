@@ -1,8 +1,7 @@
-// src/components/Canvas/SortableBlock.js
+
 import React from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-//import { TextBlock, ButtonBlock, ImageBlock, CardBlock, ListBlock, DividerBlock } from "../Blocks/BlockSettings";
 import ContainerBlock from "../Blocks/ContainerBlock";
 import FormBlock from "../Blocks/FormBlock";
 import TextBlock from "../Blocks/TextBlock";
@@ -66,8 +65,6 @@ const SortableBlock = ({ block, isDragOverlay = false }) => {
       );
     }
   };
-
-  // Don't apply drag attributes to drag overlay
   const dragProps = isDragOverlay ? {} : { ...attributes, ...listeners };
 
   return (
@@ -81,16 +78,15 @@ const SortableBlock = ({ block, isDragOverlay = false }) => {
         ${isDragging ? 'z-50' : ''}
       `}
     >
-      {/* Block content */}
       <div className="relative">
         {renderBlock()}
         
-        {/* Hover indicator - only show when not dragging */}
+    
         {!isDragging && !isDragOverlay && (
           <div className="absolute inset-0 border-2 border-transparent group-hover:border-blue-300 rounded-md pointer-events-none transition-colors" />
         )}
         
-        {/* Drag handle - only show on hover and when not dragging */}
+      
         {!isDragging && !isDragOverlay && (
           <div className="absolute -left-6 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
             <div className="w-4 h-6 bg-gray-400 hover:bg-gray-600 rounded-sm cursor-grab flex items-center justify-center">

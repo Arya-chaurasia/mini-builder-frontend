@@ -1,4 +1,4 @@
-// src/components/Blocks/ContainerBlock.js
+
 import React from "react";
 import { useSelector } from "react-redux";
 import { selectBlocksByParent } from "../../redux/slices/pageSlice";

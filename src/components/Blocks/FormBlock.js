@@ -1,4 +1,4 @@
-// src/components/Blocks/FormBlock.js
+
 import React from "react";
 
 const FormBlock = ({ block }) => {
@@ -6,7 +6,7 @@ const FormBlock = ({ block }) => {
   
   const handleSubmit = (e) => {
     e.preventDefault();
-    // In editor mode, prevent actual form submission
+   
     console.log('Form submitted (preview mode)');
   };
 

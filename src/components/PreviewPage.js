@@ -46,7 +46,7 @@ const PreviewPage = () => {
       key: block._id || block.id,
       block: {
         ...block,
-        id: block._id || block.id, // Normalize ID field
+        id: block._id || block.id, 
         isPreview: true
       }
     };
@@ -132,7 +132,7 @@ const PreviewPage = () => {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center max-w-md">
           
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Page Not Found</h1>
+          {/* <h1 className="text-2xl font-bold text-gray-900 mb-2">Page Not Found</h1> */}
           <p className="text-gray-600 mb-6">{error}</p>
           <div className="space-x-3">
             {/* <button
@@ -143,7 +143,7 @@ const PreviewPage = () => {
             </button> */}
             <button
               onClick={() => navigate('/')}
-              className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+              className="px-4 py-2 bg-pink-600 text-white rounded-md hover:bg-pink-700 transition-colors"
             >
               Go Home
             </button>
@@ -198,7 +198,7 @@ const PreviewPage = () => {
             
             <button
               onClick={() => navigate('/')}
-              className="px-3 py-1 bg-blue-600 text-white text-sm rounded hover:bg-blue-700 transition-colors"
+              className="px-3 py-1 bg-pink-600 text-white text-sm rounded hover:bg-pink-700 transition-colors"
             >
               Edit Page
             </button>
@@ -215,7 +215,7 @@ const PreviewPage = () => {
             <p className="text-gray-600 mb-6">This page doesn't have any content yet.</p>
             <button
               onClick={() => navigate('/')}
-              className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+              className="px-6 py-3 bg-pink-600 text-white rounded-md hover:bg-pink-700 transition-colors"
             >
               Add Content
             </button>
@@ -234,7 +234,7 @@ const PreviewPage = () => {
             Built with PageBuilder • 
             <button 
               onClick={() => navigate('/')}
-              className="ml-1 text-blue-600 hover:text-blue-800"
+              className="ml-1 text-pink-600 hover:text-pink-800"
             >
               Edit this page
             </button>

@@ -1,25 +1,10 @@
-// src/components/BlockSettings/ContentEditor.js
+
 import React, { useState } from 'react';
-//import { uploadImage } from '../../api';
+
 
 const ContentEditor = ({ block, onUpdate }) => {
   const [uploading, setUploading] = useState(false);
 
-//   const handleImageUpload = async (event) => {
-//     const file = event.target.files[0];
-//     if (!file) return;
-
-//     setUploading(true);
-//     try {
-//       const response = await uploadImage(file);
-//       onUpdate({ ...block.content, src: response.data.url });
-//     } catch (error) {
-//       console.error('Failed to upload image:', error);
-//       alert('Failed to upload image. Please try again.');
-//     } finally {
-//       setUploading(false);
-//     }
-//   };
 
   const renderEditor = () => {
     switch (block.type) {

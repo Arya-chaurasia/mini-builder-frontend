@@ -1,4 +1,4 @@
-// src/pages/Canvas/DropZone.js
+
 import React from 'react';
 import { useDroppable } from '@dnd-kit/core';
 

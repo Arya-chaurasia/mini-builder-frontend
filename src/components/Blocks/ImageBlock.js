@@ -1,4 +1,4 @@
-// src/components/Blocks/ImageBlock.js
+
 import React from "react";
 
 const ImageBlock = ({ block }) => {

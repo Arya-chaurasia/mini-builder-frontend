@@ -1,4 +1,4 @@
-// src/components/Blocks/CardBlock.js
+
 import React from "react";
 
 const CardBlock = ({ block }) => {
@@ -42,7 +42,7 @@ const CardBlock = ({ block }) => {
   );
 };
 
-// src/components/Blocks/ListBlock.js
+
 const ListBlock = ({ block }) => {
   const { items = [], ordered = false, style = 'bullet' } = block.content;
   
@@ -75,7 +75,7 @@ const ListBlock = ({ block }) => {
   );
 };
 
-// src/components/Blocks/DividerBlock.js
+
 const DividerBlock = ({ block }) => {
   const { orientation = 'horizontal', thickness = 1, style = 'solid' } = block.content;
   
@@ -111,7 +111,7 @@ const DividerBlock = ({ block }) => {
   );
 };
 
-// Enhanced TextBlock.js
+
 const TextBlock = ({ block }) => {
   const { text = "Edit me...", tag = "p", formatting = {} } = block.content;
   
@@ -130,7 +130,7 @@ const TextBlock = ({ block }) => {
   );
 };
 
-// Enhanced ButtonBlock.js
+
 const ButtonBlock = ({ block }) => {
   const { label = "Button", url = "#", variant = "primary", openNewTab = false } = block.content;
   
@@ -158,7 +158,7 @@ const ButtonBlock = ({ block }) => {
   );
 };
 
-// Enhanced ImageBlock.js  
+
 const ImageBlock = ({ block }) => {
   const { src, alt = "", size = "medium" } = block.content;
   

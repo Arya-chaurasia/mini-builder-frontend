@@ -1,4 +1,4 @@
-// src/pages/EditorPage.js
+
 import React, { useEffect, useCallback, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -28,10 +28,8 @@ export default function EditorPage() {
   const socket = useSocket();
   const blocks = useSelector((s) => s.page.blocks);
 
-  // Filter top-level blocks (not nested in containers)
   const topLevelBlocks = blocks.filter((block) => !block.parentId);
 
-  // Set up sensors for the main DndContext
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -63,13 +61,11 @@ export default function EditorPage() {
 
       if (!over) return;
 
-      // Handle dragging from sidebar
       if (active.data.current?.source === "sidebar") {
         const blockType = active.data.current.type;
         let insertIndex = undefined;
         let parentId = null;
 
-        // Determine where to insert based on drop target
         if (over.data.current?.type === "block") {
           const targetBlockIndex = topLevelBlocks.findIndex(
             (b) => b.id === over.id
@@ -118,7 +114,6 @@ export default function EditorPage() {
         return;
       }
 
-      // Handle reordering existing blocks
       if (active.id !== over.id) {
         const oldIndex = topLevelBlocks.findIndex((b) => b.id === active.id);
         const newIndex = topLevelBlocks.findIndex((b) => b.id === over.id);

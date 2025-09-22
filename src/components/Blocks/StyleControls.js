@@ -1,4 +1,4 @@
-// src/components/BlockSettings/StyleControls.js
+
 import React from 'react';
 import ColorPicker from './ColorPicker';
 

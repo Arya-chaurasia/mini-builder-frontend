@@ -189,7 +189,7 @@ const BlockSettings = () => {
                     key={align}
                     onClick={() => handleStyleUpdate({ textAlign: align })}
                     className={`py-2 px-3 text-xs border rounded ${localStyles.textAlign === align
-                        ? 'bg-blue-50 border-blue-300 text-blue-700'
+                        ? 'bg-pink-50 border-pink-300 text-pink-700'
                         : 'border-gray-300 hover:bg-gray-50'
                       }`}
                   >
